@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces"
+      xmlns="http://www.w3.org/1999/xhtml">
+
+<h:head>
+    <title>Mini Task Manager</title>
+</h:head>
+
+<h:body>
+
+    <h2>Mini Task Manager</h2>
+
+<h:form>
+
+    <p:messages id="messages" />
+
+    <p:panel header="Add New Task">
+
+        <p:outputLabel for="description" value="Task Description:" />
+
+        <br />
+
+        <p:inputText id="description"
+                     value="#{taskManagerBean.newTaskDescription}"
+                     required="true"
+                     requiredMessage="Task description is required." />
+
+        <br /><br />
+
+        <p:outputLabel for="priority" value="Priority:" />
+
+        <br />
+
+        <p:selectOneMenu id="priority"
+                         value="#{taskManagerBean.selectedPriority}"
+                         required="true"
+                         requiredMessage="Priority is required.">
+
+            <f:selectItem itemLabel="Select Priority" itemValue="" />
+            <f:selectItem itemLabel="Low" itemValue="Low" />
+            <f:selectItem itemLabel="Medium" itemValue="Medium" />
+            <f:selectItem itemLabel="High" itemValue="High" />
+
+        </p:selectOneMenu>
+
+        <br /><br />
+
+        <p:outputLabel for="date" value="Date:" />
+
+        <br />
+
+        <p:datePicker id="date"
+                      value="#{taskManagerBean.selectedDueDate}"
+                      required="true"
+                      requiredMessage="Date is required."/>
+
+        <br /><br />
+
+        <p:commandButton value="Add Task"
+                         action="#{taskManagerBean.addTask}"
+                         update="@form" />
+    </p:panel>
+
+    <br />
+
+    <p:panel header="Task List">
+
+        <p:dataTable value="#{taskManagerBean.tasks}"
+                     var="currentTask"
+                     emptyMessage="No tasks have been added yet.">
+
+            <p:column headerText="Description">
+                <h:outputText value="#{currentTask.description}" />
+            </p:column>
+
+            <p:column headerText="Priority">
+                <h:outputText value="#{currentTask.priority}" />
+            </p:column>
+
+            <p:column headerText="Date">
+                <h:outputText value="#{currentTask.dueDate}">
+                    <f:convertDateTime pattern="MM/dd/yyyy" />
+                </h:outputText>
+            </p:column>
+
+            <p:column headerText="Done">
+                <p:selectBooleanCheckbox value="#{currentTask.done}">
+                    <p:ajax update="@form" />
+                </p:selectBooleanCheckbox>
+            </p:column>
+
+            <p:column headerText="Action">
+                <p:commandButton value="Remove"
+                                 action="#{taskManagerBean.removeTask(currentTask)}"
+                                 process="@this"
+                                 update="@form" />
+            </p:column>
+
+        </p:dataTable>
+
+    </p:panel>
+
+    <br />
+
+    <p:commandButton value="View Summary"
+                     action="#{taskManagerBean.viewSummary}"
+                     process="@this" />
+</h:form>
+
+</h:body>
+</html>

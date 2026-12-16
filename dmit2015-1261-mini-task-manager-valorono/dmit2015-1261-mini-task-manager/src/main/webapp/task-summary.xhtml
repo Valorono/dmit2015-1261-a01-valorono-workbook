@@ -1,0 +1,38 @@
+<!--
+     Your Page must display:
+     - total number of tasks
+     - number of completed tasks
+     - number of incomplete tasks
+     - link or button back to the task manager page
+-->
+
+<!DOCTYPE html>
+<html
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:p="primefaces">
+
+<h:head>
+    <title>Task Summary</title>
+</h:head>
+
+<h:body>
+
+    <h2>Task Summary</h2>
+
+    <p>Total Tasks:
+        <h:outputText value="#{taskManagerBean.totalTaskCount}" />
+    </p>
+
+    <p>Completed Tasks:
+        <h:outputText value="#{taskManagerBean.completedTaskCount}" />
+    </p>
+
+    <p>Incomplete Tasks:
+        <h:outputText value="#{taskManagerBean.totalTaskCount - taskManagerBean.completedTaskCount}" />
+    </p>
+
+    <h:link value="Back To Task Manager"
+            outcome="task-manager" />
+</h:body>
+</html>
